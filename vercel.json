@@ -1,5 +1,13 @@
 {
   "version": 2,
+  "functions": {
+    "server.js": {
+      "includeFiles": "{index.html,admin.html,assets/**}"
+    },
+    "api/index.js": {
+      "includeFiles": "{index.html,admin.html,assets/**}"
+    }
+  },
   "rewrites": [
     { "source": "/api/:path*", "destination": "/api/index.js" },
     { "source": "/admin", "destination": "/admin.html" },
