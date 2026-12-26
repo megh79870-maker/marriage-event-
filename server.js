@@ -110,8 +110,10 @@ const STATIC_FILES = new Map([
   ["/index.html", "index.html"],
   ["/admin", "admin.html"],
   ["/admin.html", "admin.html"],
-  ["/app.js", "app.js"],
-  ["/admin.js", "admin.js"]
+  ["/assets/app.js", "assets/app.js"],
+  ["/assets/admin.js", "assets/admin.js"],
+  ["/app.js", "assets/app.js"],
+  ["/admin.js", "assets/admin.js"]
 ]);
 
 const MIME_TYPES = {
