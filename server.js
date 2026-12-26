@@ -811,7 +811,13 @@ async function handleRequest(req, res) {
       return sendJson(req, res, 400, { error: "Malformed request URL" });
     }
 
-    const pathname = url.pathname;
+    let pathname = url.pathname;
+    if (pathname === "/api/index.js") {
+      const apiPath = url.searchParams.get("__api_path") || "";
+      if (apiPath) {
+        pathname = `/api/${apiPath.replace(/^\/+/, "")}`;
+      }
+    }
     const method = req.method || "GET";
     const ip = getClientIp(req);
 

@@ -9,7 +9,7 @@
     }
   },
   "rewrites": [
-    { "source": "/api/:path*", "destination": "/api/index.js" },
+    { "source": "/api/:path*", "destination": "/api/index.js?__api_path=:path*" },
     { "source": "/admin", "destination": "/admin.html" },
     { "source": "/server.js", "destination": "/api/index.js" },
     { "source": "/package.json", "destination": "/api/index.js" },
