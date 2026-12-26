@@ -1392,23 +1392,210 @@
       .stats-grid, .form-grid, .work-grid, .dest-grid { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 680px) {
+      html, body {
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      .stage {
+        min-height: 100svh;
+        overflow-x: hidden;
+        overflow-y: visible;
+        padding: 0 0 48px;
+      }
+
+      .topbar {
+        padding: 14px 16px;
+        background: linear-gradient(180deg, rgba(29, 26, 21, .92) 0%, rgba(29, 26, 21, .55) 75%, transparent 100%);
+      }
+
       .brand { font-size: 20px; }
       .brand-sub { display: none; }
-      .ticket-button { height: 40px; padding: 0 14px; font-size: 10px; letter-spacing: .08em; }
-      .icon-button { width: 40px; height: 40px; }
-      .hero-word { top: 21vh; font-size: 25vw; }
-      .book-card[data-book="haldi"] { --x: 4%; --y: 45%; --w: 66vw; }
-      .book-card[data-book="sangeet"] { --x: 50%; --y: 40%; --w: 72vw; }
-      .book-card[data-book="reception"] { --x: 96%; --y: 46%; --w: 66vw; }
-      [data-mode="detail"] .book-card.selected { width: min(67vw, 315px); }
-      .detail-panel { right: 18px; left: 18px; }
-      .pill { min-width: 0; min-height: 52px; padding: 0 10px; font-size: 12px; }
+      .nav-actions { gap: 8px; }
+      .ticket-button { height: 38px; min-width: auto; padding: 0 14px; font-size: 10px; letter-spacing: .07em; }
+      .icon-button { width: 38px; height: 38px; }
+
+      .hero-word {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        padding: 78px 16px 8px;
+        text-align: center;
+        font-size: clamp(54px, 16vw, 84px);
+        line-height: .95;
+        opacity: .9;
+      }
+
+      .gallery {
+        position: relative;
+        inset: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+        padding: 18px 20px 12px;
+        perspective: 1100px;
+      }
+
+      .book-card,
+      .book-card[data-book="haldi"],
+      .book-card[data-book="sangeet"],
+      .book-card[data-book="reception"] {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: min(78vw, 290px);
+        --x: 0%;
+        --y: 0%;
+        --r: 0deg;
+        --yaw: 0deg;
+        --hover-y: 0px;
+        --local-x: 0px;
+        --local-y: 0px;
+        transform: none;
+        margin: 0 auto;
+      }
+
+      .book-card:hover,
+      .book-card[data-hovered="true"] {
+        --hover-y: -6px;
+        transform: translateY(-6px);
+      }
+
+      .book-card .cover-title { font-size: clamp(28px, 8.5vw, 38px); }
+      .book-card .cover-kicker { font-size: 10px; }
+      .book-card .cover-subtitle { font-size: 12px; }
+      .book-card .cover-footer { font-size: 9px; }
+
+      .gallery-caption {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        transform: none;
+        justify-content: center;
+        width: calc(100% - 32px);
+        margin: 18px auto 0;
+        white-space: normal;
+        text-align: center;
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      .gallery-caption::before,
+      .gallery-caption::after { display: none; }
+
+      /* Detail Mode on Phone */
+      [data-mode="detail"] .hero-word { display: none; }
+      [data-mode="detail"] .gallery-caption { display: none; }
+
+      [data-mode="detail"] .stage {
+        min-height: 100svh;
+        padding-bottom: 120px;
+      }
+
+      [data-mode="detail"] .gallery {
+        padding-top: 84px;
+        padding-bottom: 16px;
+      }
+
+      [data-mode="detail"] .book-card:not(.selected) {
+        display: none;
+      }
+
+      [data-mode="detail"] .book-card.selected {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: min(56vw, 220px);
+        margin: 0 auto;
+        transform: rotate(-2deg);
+      }
+
+      [data-mode="detail"] .detail-panel {
+        position: relative;
+        top: auto;
+        right: auto;
+        left: auto;
+        width: 100%;
+        padding: 18px 18px 120px;
+      }
+
+      .detail-title {
+        text-align: center;
+        font-size: clamp(34px, 10vw, 48px);
+        margin-bottom: 10px;
+      }
+
+      .detail-scroll {
+        max-height: none;
+        overflow: visible;
+        padding: 0;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+
+      .close-button {
+        top: 66px;
+        left: auto;
+        right: 16px;
+        transform: none;
+        width: 42px;
+        height: 42px;
+      }
+
+      [data-mode="detail"] .close-button {
+        transform: none;
+      }
+
+      .bottom-dock {
+        position: fixed;
+        right: 12px;
+        bottom: 12px;
+        left: 12px;
+        width: auto;
+        padding: 12px;
+        border-radius: 16px;
+        background: rgba(29, 26, 21, .94);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(219, 195, 156, .2);
+      }
+
+      .action-rail {
+        gap: 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .action-rail::-webkit-scrollbar { display: none; }
+
+      .pill { min-width: 0; min-height: 44px; padding: 0 12px; font-size: 11px; white-space: nowrap; }
       .pill.language svg { display: none; }
-      .pill.icon-only { flex-basis: 52px; width: 52px; min-width: 52px; }
-      .meta-row { grid-template-columns: max-content 1px 1fr; }
+      .pill.icon-only { flex-basis: 44px; width: 44px; min-width: 44px; }
+      .meta-row { grid-template-columns: max-content 1px 1fr; margin-bottom: 8px; }
       .year { display: none; }
-      .close-button { top: 18px; }
+
+      /* Prevent iOS auto-zoom & make modal comfortable on mobile */
+      .sheet-card {
+        width: calc(100vw - 24px);
+        max-height: 90svh;
+        overflow-y: auto;
+        padding: 26px 18px 24px;
+      }
+
+      .form-field input,
+      .form-field select,
+      .form-field textarea {
+        font-size: 16px;
+      }
+
+      .stats-grid,
+      .form-grid,
+      .work-grid,
+      .dest-grid,
+      .tier-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
